@@ -1,0 +1,691 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Adhish Kanagaraj - About Me</title>
+    <link rel="icon" type="image/png" href="assest/logo.png">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;800&display=swap" rel="stylesheet">
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+
+    <style>
+        /* Define the local font 'Blue Vinyl Bold' for About Me */
+        @font-face {
+            font-family: 'Blue Vinyl Bold';
+            /* IMPORTANT: Replace 'fonts/bluevinyl.otf' with the correct path to your font file */
+            /* If the font is in the same directory: src: url('bluevinyl.otf') format('opentype'); */
+            /* If it's in a 'fonts' subdirectory: src: url('fonts/bluevinyl.otf') format('opentype'); */
+            src: url('assest/bluevinyl.otf') format('opentype'); /* Assuming 'fonts' subdirectory */
+            font-weight: bold;
+            font-style: normal;
+        }
+
+        /* Animated Gradient Background */
+        body.gradient-bg { /* Applied to body */
+            background: linear-gradient(60deg, #feda75, #fa7e1e, #d62976, #962fbf, #4f5bd5);
+            background-size: 400% 400%;
+            animation: moveGradient 15s ease infinite;
+            margin: 0; /* Ensure no default body margin */
+            /* Use Poppins as the base font */
+            font-family: 'Poppins', sans-serif;
+            color: white; /* Default text color */
+            line-height: 1.6;
+            overflow-x: hidden; /* Prevent horizontal scroll */
+            /* Keep flex centering for the main content area */
+            display: flex;
+            min-height: 100vh;
+            align-items: center;
+            justify-content: center;
+            padding: 0; /* Remove body padding, nav handles its own */
+            padding-bottom: 40px; /* Add padding to prevent content overlap with footer */
+            box-sizing: border-box; /* Include padding in height calculation */
+        }
+
+        @keyframes moveGradient {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        /* --- Navigation Bar Styles (Unchanged) --- */
+        nav {
+            position: absolute; /* Floats above content */
+            top: 0;
+            left: 0;
+            width: 100%;
+            display: flex;
+            align-items: center;
+            padding: 20px 50px; /* Padding for nav content */
+            z-index: 100; /* Ensure it's above other content */
+            background-color: transparent; /* Transparent background */
+            box-sizing: border-box; /* Include padding in width */
+        }
+        nav .logo {
+            font-weight: 800;
+            font-size: 1.5em; /* Use em for scalability */
+            text-transform: uppercase;
+            margin-right: auto; /* Pushes links away from logo */
+            color: white;
+            text-decoration: none;
+            position: relative; /* Needed for GSAP animation positioning */
+            display: inline-block; /* Allows width setting */
+            overflow: hidden; /* Hide overflowing text during animation */
+            width: 320px;
+            height: 1.5em; /* Match font size */
+            cursor: pointer;
+        }
+        nav .logo .short-name,
+        nav .logo .full-name {
+            position: absolute;
+            top: 0;
+            left: 0;
+            white-space: nowrap; /* Prevent wrapping */
+            font-weight: 800; /* Match logo weight */
+            font-size: 1em; /* Inherit from parent logo */
+            color: white;
+            transition: opacity 0.3s ease; /* Smooth fade */
+        }
+        nav ul {
+            list-style: none;
+            display: flex;
+            margin: 0 auto; /* Center the list horizontally in available space */
+            padding: 0; /* Remove default padding */
+        }
+        nav ul li { margin-left: 30px; }
+        nav ul li:first-child { margin-left: 0; }
+        nav ul li a {
+            color: white;
+            text-decoration: none;
+            font-weight: 600; /* Poppins Semi-Bold */
+            font-size: 0.9em;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            position: relative; /* For the underline effect */
+            padding-bottom: 5px; /* Space for the underline */
+        }
+        nav ul li a:hover { color: white; }
+        nav ul li a::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 0; /* Start with no width */
+            height: 2px;
+            background-color: white;
+            transition: width 0.3s ease-out; /* Animate width on hover */
+        }
+        nav ul li a:hover::after { width: 100%; }
+        /* --- End Navigation Bar Styles --- */
+
+
+        /* Slider styles */
+        .slider-images { display: flex; width: 100%; }
+        .slider-images img { width: 100%; flex-shrink: 0; object-fit: cover; aspect-ratio: 1 / 1; }
+        .slider-container::-webkit-scrollbar { display: none; }
+        .slider-container { -ms-overflow-style: none; scrollbar-width: none; overflow-x: hidden; }
+
+        /* --- START: UPDATED SLIDER BUTTON STYLES --- */
+        .slider-btn {
+             position: absolute;
+             top: 50%;
+             transform: translateY(-50%); /* Initial transform */
+             /* CHANGED: Background color to semi-transparent grey */
+             background-color: rgba(107, 114, 128, 0.7); /* Tailwind gray-500 @ 70% opacity */
+             /* CHANGED: Arrow color to white for contrast */
+             color: rgba(255, 255, 255, 0.9); /* Mostly opaque white */
+             border-radius: 50%;
+             width: 2rem; /* 32px */
+             height: 2rem; /* 32px */
+             display: flex;
+             align-items: center;
+             justify-content: center;
+             cursor: pointer;
+             z-index: 10;
+             box-shadow: 0 2px 4px rgba(0,0,0,0.2);
+             transition: background-color 0.2s ease, opacity 0.3s ease; /* Base transitions */
+             will-change: transform; /* Optimize animation */
+        }
+        .slider-btn:hover {
+            /* CHANGED: Hover background to a slightly darker/more opaque grey */
+            background-color: rgba(75, 85, 99, 0.9); /* Tailwind gray-600 @ 90% opacity */
+        }
+        .slider-btn.left { left: 0.5rem; }
+        .slider-btn.right { right: 0.5rem; }
+        /* --- END: UPDATED SLIDER BUTTON STYLES --- */
+
+        .caption-text { padding: 0.5rem 1rem; font-size: 0.875rem; color: #374151; } /* Tailwind text-sm, text-gray-700 */
+
+        /* Style for About Me Title (Unchanged) */
+        .about-me-title {
+            font-family: 'Blue Vinyl Bold', 'Arial Black', Gadget, sans-serif; /* Fallback fonts */
+            font-size: 3rem; /* Tailwind text-5xl */
+            color: white;
+            margin-bottom: 0.5rem; /* Tailwind mb-2 */
+            text-shadow: 1px 1px 3px rgba(0,0,0,0.1);
+        }
+        /* Style for About Me Subtitle (Unchanged) */
+        .about-me-subtitle {
+            font-size: 1.125rem; /* Tailwind text-lg */
+            color: white;
+            line-height: 1.6;
+            text-shadow: 1px 1px 3px rgba(0,0,0,0.1);
+        }
+        /* Main content container (Unchanged) */
+        .main-content-area {
+             padding-top: 80px; /* Space below fixed nav */
+             width: 100%;
+             max-width: 1152px; /* Corresponds to max-w-6xl */
+             display: flex;
+             flex-direction: column; /* Stack on small screens */
+             align-items: center; /* Center items horizontally */
+             justify-content: center; /* Center items vertically */
+             padding-left: 1rem; /* Tailwind px-4 */
+             padding-right: 1rem; /* Tailwind px-4 */
+             /* Removed padding-bottom here, handled by body padding */
+        }
+        /* Responsive adjustments for Nav (Unchanged) */
+        @media (max-width: 768px) {
+             nav { padding: 15px 20px; }
+             nav .logo { font-size: 1.3em; width: auto; /* Override fixed width */ }
+             nav .logo .full-name { display: none; } /* Hide full name */
+             nav .logo .short-name { position: static; /* Make short name flow normally */ }
+             nav ul { justify-content: flex-end; margin: 0; } /* Align right */
+             nav ul li { margin-left: 20px; }
+             nav ul li a { font-size: 0.8em; }
+             .main-content-area { padding-top: 70px; } /* Adjust padding for smaller nav */
+        }
+        @media (max-width: 576px) {
+             nav ul li { margin-left: 15px; }
+             nav { padding: 15px; }
+             nav .logo { font-size: 1.2em; }
+             .about-me-title { font-size: 2.5rem; }
+        }
+        @media (max-width: 480px) {
+             .about-me-title { font-size: 2.2rem; }
+        }
+
+        /* Style for active like button */
+        .fas.fa-heart.text-red-500 {
+             color: #ef4444; /* Tailwind red-500 */
+        }
+
+        /* --- Slide-in Animation Styles (Unchanged) --- */
+        #about-text-content > .about-me-title,
+        #about-text-content > .about-me-subtitle,
+        #insta-post-content > .insta-post-card {
+            opacity: 0;
+            transition: transform 0.7s cubic-bezier(0.25, 0.46, 0.45, 0.94),
+                        opacity 0.6s ease-out;
+            will-change: transform, opacity;
+        }
+        #about-text-content > .about-me-title,
+        #about-text-content > .about-me-subtitle {
+            transform: translateX(-40px);
+        }
+        #insta-post-content > .insta-post-card {
+             transform: translateX(40px);
+        }
+        #about-text-content.is-visible > .about-me-title,
+        #about-text-content.is-visible > .about-me-subtitle,
+        #insta-post-content.is-visible > .insta-post-card {
+            opacity: 1;
+            transform: translateX(0);
+        }
+        #about-text-content.is-visible > .about-me-title {
+            transition-delay: 0.1s;
+        }
+        #about-text-content.is-visible > .about-me-subtitle {
+            transition-delay: 0.25s;
+        }
+         #insta-post-content.is-visible > .insta-post-card {
+            transition-delay: 0.4s;
+        }
+        /* --- End Slide-in Animation Styles --- */
+
+        /* --- NEW: Footer Styles --- */
+        footer.site-footer {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            width: auto; /* Only take up needed width */
+            padding: 10px 20px; /* Adjust padding as needed */
+            color: rgba(255, 255, 255, 0.7); /* Semi-transparent white */
+            font-family: 'Poppins', sans-serif; /* Ensure Poppins font */
+            font-weight: 300; /* Poppins Light weight for 'thin' */
+            font-size: 0.75rem; /* Tailwind text-xs */
+            z-index: 101; /* Above background, potentially below modals */
+            text-shadow: 1px 1px 2px rgba(0,0,0,0.2); /* Subtle shadow for readability */
+        }
+        /* --- End Footer Styles --- */
+
+    </style>
+</head>
+
+<body class="gradient-bg">
+    <nav>
+        <a href="#" class="logo">
+            <span class="short-name">AK</span>
+            <span class="full-name">Adhish Kanagaraj</span>
+        </a>
+        <ul>
+             <li><a href="index.html">Home</a></li>
+             <li><a href="aboutme.html">About Me</a></li>
+<!-- <li><a href="project.html">Projects</a></li> -->
+             <li><a href="resume.html">Resume</a></li>
+             <li><a href="contact.html">Contact</a></li>
+        </ul>
+    </nav>
+
+    <div class="main-content-area">
+        <div class="flex flex-col lg:flex-row items-center justify-center w-full space-y-8 lg:space-y-0 lg:space-x-12">
+
+
+            <div id="about-text-content" class="lg:w-1/2 flex flex-col items-start text-left px-4">
+                <h1 class="about-me-title">About Me</h1>
+                <p class="about-me-subtitle">
+                    Click the right arrow <br>on your keyboard </br> to uncover more about me. ➡️
+                </p>
+            </div>
+
+
+            <div id="insta-post-content" class="lg:w-1/2 flex justify-center lg:justify-end w-full max-w-md">
+
+                <div class="insta-post-card bg-white rounded-lg shadow-xl w-full overflow-hidden">
+
+                    <div class="p-3 border-b border-gray-200 flex items-center space-x-3">
+                        <img src="assest/profile.jpg" alt="Profile Pic" class="w-8 h-8 rounded-full" onerror="this.onerror=null;this.src='https://placehold.co/32x32/cccccc/ffffff?text=User';">
+                        <span class="font-semibold text-sm text-gray-800">adhish_kanagaraj</span>
+                    </div>
+
+                    <div class="relative">
+                        <div id="sliderContainer" class="slider-container w-full overflow-hidden">
+                            <div id="sliderImages" class="slider-images">
+                                <img src="assest/1.png" alt="Post Image 1" class="object-cover" data-caption="adhish_kanagaraj · Get to know me — beyond the resume." onerror="this.onerror=null;this.src='https://placehold.co/600x600/cccccc/ffffff?text=Error+1';">
+                                <img src="assest/2.png" alt="Post Image 2" class="object-cover" data-caption="adhish_kanagaraj · Discover my educational journey — the foundation of my growth." onerror="this.onerror=null;this.src='https://placehold.co/600x600/cccccc/ffffff?text=Error+2';">
+                                <img src="assest/3.png" alt="Post Image 3" class="object-cover" data-caption="adhish_kanagaraj · Dive into my skill set — where passion meets precision." onerror="this.onerror=null;this.src='https://placehold.co/600x600/cccccc/ffffff?text=Error+3';">
+                                <img src="assest/4.png" alt="Post Image 4" class="object-cover" data-caption="adhish_kanagaraj · Explore my certifications — milestones of my learning journey." onerror="this.onerror=null;this.src='https://placehold.co/600x600/cccccc/ffffff?text=Error+4';">
+                            </div>
+                        </div>
+                        <button id="prevBtn" class="slider-btn left"><i class="fas fa-chevron-left text-xs"></i></button>
+                        <button id="nextBtn" class="slider-btn right"><i class="fas fa-chevron-right text-xs"></i></button>
+                    </div>
+
+                    <div class="p-3 flex justify-between items-center border-t border-gray-200">
+                         <div class="flex space-x-4 text-gray-700">
+                            <i id="likeIcon" class="far fa-heart text-xl cursor-pointer"></i>
+                            <i id="commentIcon" class="far fa-comment text-xl cursor-pointer"></i>
+                            <i id="sendIcon" class="far fa-paper-plane text-xl cursor-pointer"></i>
+                         </div>
+                         <div class="text-gray-700">
+                            <i id="bookmarkIcon" class="far fa-bookmark text-xl cursor-pointer"></i>
+                         </div>
+                    </div>
+
+                    <div id="captionArea" class="caption-text border-t border-gray-200">
+
+                    </div>
+               </div>
+            </div>
+        </div>
+    </div>
+
+
+    <footer class="site-footer">
+        Inspired from Instagram.
+    </footer>
+
+
+
+    <script>
+        // --- Slider Logic Elements ---
+        const sliderImages = document.getElementById('sliderImages');
+        const prevBtn = document.getElementById('prevBtn');
+        const nextBtn = document.getElementById('nextBtn');
+        const images = sliderImages.querySelectorAll('img');
+        const captionArea = document.getElementById('captionArea');
+        let currentIndex = 0;
+        const totalImages = images.length;
+
+        // --- Button Animation State ---
+        let rightButtonClicked = false; // Flag to track if the right button was clicked/interacted with
+        let initialDelayTimer = null;   // To store the initial 5s setTimeout ID
+        let popupButtonInterval = null; // To store the setInterval ID
+        let popupButtonAnimation = null; // To store the GSAP animation instance
+
+        // --- Function to update caption with bold username ---
+        function updateCaptionWithBoldUsername(captionText) {
+            const separator = '·'; // Using the middle dot as separator
+            const separatorIndex = captionText.indexOf(separator);
+
+            captionArea.innerHTML = ''; // Clear previous content
+
+            if (separatorIndex !== -1) {
+                const username = captionText.substring(0, separatorIndex).trim();
+                const restOfCaption = captionText.substring(separatorIndex + separator.length).trim();
+
+                const strongUsername = document.createElement('strong');
+                strongUsername.textContent = username;
+
+                const captionRestSpan = document.createElement('span');
+                captionRestSpan.textContent = ` ${separator} ${restOfCaption}`; // Add space before separator
+
+                captionArea.appendChild(strongUsername);
+                captionArea.appendChild(captionRestSpan);
+
+            } else {
+                captionArea.textContent = captionText; // Display as is if separator not found
+            }
+        }
+        document.addEventListener('keydown', function(event) {
+            // Check if the focus is not inside an input field or textarea
+            // to avoid interfering with typing. Add other tag names if needed.
+            const activeElementTag = document.activeElement ? document.activeElement.tagName.toUpperCase() : null;
+            if (activeElementTag === 'INPUT' || activeElementTag === 'TEXTAREA') {
+                return; // Do nothing if typing in a form field
+            }
+
+            if (event.key === 'ArrowLeft') {
+                // Trigger previous slide action
+                if (currentIndex > 0) {
+                    event.preventDefault(); // Prevent potential page scroll
+                    currentIndex--;
+                    updateSlider();
+                    console.log("Left Arrow pressed - Previous slide"); // For debugging
+                }
+                    } else if (event.key === 'ArrowRight') {
+                // Trigger next slide action
+                if (currentIndex < totalImages - 1) {
+                    event.preventDefault(); // Prevent potential page scroll
+                    cancelPopupAnimation(); // Cancel pop-up animation like the button click
+                    currentIndex++;
+                    updateSlider();
+                    console.log("Right Arrow pressed - Next slide"); // For debugging
+                }
+            }
+        });
+
+// Make sure your slider buttons are focusable
+// Add tabindex="0" to your <button> elements in HTML if they aren't naturally focusable
+// e.g., <button id="prevBtn" class="slider-btn left" tabindex="0">...</button>
+// This helps screen readers and keyboard-only users navigate to the buttons.
+        // --- Function to update slider display ---
+        function updateSlider() {
+            const offset = -currentIndex * 100;
+
+            // Use GSAP for the sliding animation
+            gsap.to(sliderImages, {
+                duration: 0.5,
+                xPercent: offset,
+                ease: 'power2.inOut'
+            });
+
+            // Update caption
+            const currentCaption = images[currentIndex]?.getAttribute('data-caption') || '';
+            updateCaptionWithBoldUsername(currentCaption);
+
+            // Update button states
+            const isAtStart = currentIndex === 0;
+            const isAtEnd = currentIndex === totalImages - 1;
+
+            prevBtn.disabled = isAtStart;
+            nextBtn.disabled = isAtEnd;
+            prevBtn.classList.toggle('opacity-50', isAtStart);
+            prevBtn.classList.toggle('cursor-not-allowed', isAtStart);
+            nextBtn.classList.toggle('opacity-50', isAtEnd);
+            nextBtn.classList.toggle('cursor-not-allowed', isAtEnd);
+
+            // If slider update results in nextBtn being disabled, cancel any pending/active pop-up animation
+            if (isAtEnd) {
+                 cancelPopupAnimation(); // Call cancel function which handles timer and active animation
+            }
+        }
+
+        // --- Function to handle cancelling the pop-up animation ---
+        function cancelPopupAnimation() {
+            // Only set flag if interaction hasn't already happened
+            if (!rightButtonClicked) {
+                rightButtonClicked = true; // Mark interaction as happened
+                console.log("Interaction detected, cancelling pop-up animation interval."); // For debugging
+            }
+            if (initialDelayTimer) { // Clear the initial delay timer if it's still pending
+                clearTimeout(initialDelayTimer);
+                initialDelayTimer = null;
+                console.log("Initial delay timer cleared."); // For debugging
+            }
+            if (popupButtonInterval) { // Clear the interval timer if it's running
+                clearInterval(popupButtonInterval);
+                popupButtonInterval = null;
+                console.log("Popup interval cleared."); // For debugging
+            }
+            // Kill any currently active animation pulse
+            if (popupButtonAnimation && popupButtonAnimation.isActive()) {
+                popupButtonAnimation.kill();
+                console.log("Popup animation killed."); // For debugging
+                gsap.to(nextBtn, { scale: 1, x: 0, duration: 0.1 }); // Reset scale and position quickly
+            }
+        }
+
+        // --- Event Listeners for Next/Prev Buttons ---
+        nextBtn.addEventListener('click', () => {
+            cancelPopupAnimation(); // Cancel pop-up on click
+
+            if (currentIndex < totalImages - 1) {
+                currentIndex++;
+                updateSlider();
+            }
+        });
+
+        prevBtn.addEventListener('click', () => {
+            // Clicking previous doesn't cancel the *next* button's animation trigger
+            if (currentIndex > 0) {
+                currentIndex--;
+                updateSlider();
+            }
+        });
+
+        // --- Touch Swipe Logic ---
+        let touchStartX = 0;
+        let touchEndX = 0;
+        const sliderContainer = document.getElementById('sliderContainer');
+
+        sliderContainer.addEventListener('touchstart', (e) => {
+            touchStartX = e.changedTouches[0].screenX;
+        }, { passive: true });
+
+        sliderContainer.addEventListener('touchend', (e) => {
+            touchEndX = e.changedTouches[0].screenX;
+            handleSwipe();
+        });
+
+        function handleSwipe() {
+            const swipeThreshold = 50; // Minimum pixels swiped to trigger action
+            if (touchStartX - touchEndX > swipeThreshold) { // Swiped Left (equivalent to Next)
+                 cancelPopupAnimation(); // Cancel pop-up on swipe left
+
+                if (currentIndex < totalImages - 1) {
+                    currentIndex++;
+                    updateSlider();
+                }
+            } else if (touchEndX - touchStartX > swipeThreshold) { // Swiped Right (equivalent to Prev)
+                 // Swiping right doesn't cancel the *next* button's animation trigger
+                 if (currentIndex > 0) {
+                    currentIndex--;
+                    updateSlider();
+                 }
+            }
+            // Reset touch coordinates regardless of swipe action
+            touchStartX = 0;
+            touchEndX = 0;
+        }
+
+        // --- GSAP Animations for Action Buttons ---
+        const likeIcon = document.getElementById('likeIcon');
+        const commentIcon = document.getElementById('commentIcon');
+        const sendIcon = document.getElementById('sendIcon');
+        const bookmarkIcon = document.getElementById('bookmarkIcon');
+        const actionIcons = [likeIcon, commentIcon, sendIcon, bookmarkIcon];
+
+        actionIcons.forEach(icon => {
+            if (icon) {
+                icon.addEventListener('click', () => {
+                    // Animate the clicked icon
+                    gsap.fromTo(icon,
+                        { scale: 1 },
+                        { scale: 1.3, duration: 0.15, yoyo: true, repeat: 1, ease: 'power1.out' }
+                    );
+
+                    // Toggle heart icon state
+                    if (icon.id === 'likeIcon') {
+                        const isLiked = icon.classList.contains('fas');
+                        icon.classList.toggle('fas', !isLiked); // Toggle solid class
+                        icon.classList.toggle('far', isLiked); // Toggle regular class
+                        icon.classList.toggle('text-red-500', !isLiked); // Toggle red color
+                    }
+                    // Toggle bookmark icon state
+                    if (icon.id === 'bookmarkIcon') {
+                        const isBookmarked = icon.classList.contains('fas');
+                        icon.classList.toggle('fas', !isBookmarked); // Toggle solid class
+                        icon.classList.toggle('far', isBookmarked); // Toggle regular class
+                    }
+                });
+            } else {
+                console.warn("An action icon element was not found.");
+            }
+        });
+
+        // --- Page Load Initializations ---
+        document.addEventListener('DOMContentLoaded', function() {
+            const aboutTextContainer = document.getElementById('about-text-content');
+            const instaPostContainer = document.getElementById('insta-post-content');
+
+            // Trigger initial slide-in animations
+            if (aboutTextContainer) {
+                setTimeout(() => {
+                    aboutTextContainer.classList.add('is-visible');
+                }, 100);
+            }
+             if (instaPostContainer) {
+                setTimeout(() => {
+                    instaPostContainer.classList.add('is-visible');
+                }, 200);
+            }
+
+            // --- Define function to check conditions and run the finite animation ---
+            function checkAndAnimatePopup() {
+                 // Check conditions: button exists, not interacted with, not disabled, and no animation currently active
+                 if (nextBtn && !rightButtonClicked && !nextBtn.disabled && (!popupButtonAnimation || !popupButtonAnimation.isActive())) {
+                    console.log("Conditions met, running finite pop-up animation."); // For debugging
+                    // Store the animation instance so we can potentially kill it mid-pulse
+                    popupButtonAnimation = gsap.to(nextBtn, {
+                        scale: 1.4,
+                        x: 6,
+                        duration: 0.25,
+                        yoyo: true,
+                        repeat: 3,         // Finite repeat for the pulse sequence
+                        ease: 'power2.inOut',
+                        overwrite: "auto"
+                    });
+                 } else {
+                    // Optional: Log why animation was skipped this interval
+                    if (popupButtonAnimation && popupButtonAnimation.isActive()) console.log("Skipping interval anim: previous pulse still active.");
+                    else if (!nextBtn) console.log("Skipping interval anim: nextBtn not found.");
+                    else if (rightButtonClicked) console.log("Skipping interval anim: button already interacted with.");
+                    else if (nextBtn.disabled) console.log("Skipping interval anim: button is disabled.");
+
+                     // If conditions are no longer met (e.g., button clicked/disabled), clear interval
+                     if (popupButtonInterval && (rightButtonClicked || (nextBtn && nextBtn.disabled))) {
+                          clearInterval(popupButtonInterval);
+                          popupButtonInterval = null;
+                          console.log("Interval cleared from within check function because conditions no longer met.");
+                     }
+                 }
+            }
+
+            // --- Set Initial Delay and Start Interval for Button Pop-up ---
+            initialDelayTimer = setTimeout(() => {
+                console.log("Initial 5s delay complete.");
+                initialDelayTimer = null; // Clear timer ID after it runs
+
+                // Run the first animation check immediately after the delay
+                checkAndAnimatePopup();
+
+                // Then, set the interval to run the check every 5 seconds thereafter
+                // Only set interval if conditions are initially met
+                if (!rightButtonClicked && nextBtn && !nextBtn.disabled) {
+                     console.log("Setting up 5s interval for animation check.");
+                     popupButtonInterval = setInterval(checkAndAnimatePopup, 2500); // 5000ms = 5 seconds
+                } else {
+                     console.log("Skipping interval setup as conditions not met after initial delay.");
+                }
+
+            }, 5000); // Initial 5-second delay
+            // --- End Initial Delay and Interval Setup ---
+
+
+             // Initialize slider and caption AFTER DOM is ready
+             updateSlider();
+
+        }); // End DOMContentLoaded
+
+    </script>
+
+    <script>
+         // --- GSAP Logo Animation (Existing - Unchanged) ---
+        const logo = document.querySelector('nav .logo');
+        const shortName = document.querySelector('nav .logo .short-name');
+        const fullName = document.querySelector('nav .logo .full-name');
+
+        if (logo && shortName && fullName) {
+            gsap.set(fullName, { opacity: 0, x: -20 });
+            gsap.set(shortName, { opacity: 1, x: 0 });
+
+            logo.addEventListener('mouseenter', () => {
+                 if (window.innerWidth > 768) {
+                    gsap.to(shortName, { opacity: 0, x: 20, duration: 0.3, ease: "power2.out" });
+                    gsap.to(fullName, { opacity: 1, x: 0, duration: 0.5, ease: "power2.out" });
+                 }
+            });
+
+            logo.addEventListener('mouseleave', () => {
+                 if (window.innerWidth > 768) {
+                    gsap.to(fullName, { opacity: 0, x: -20, duration: 0.4, ease: "power2.in" });
+                    gsap.to(shortName, { opacity: 1, x: 0, delay: 0.1, duration: 0.3, ease: "power2.in" });
+                 }
+            });
+
+             window.addEventListener('resize', () => {
+                 if (window.innerWidth <= 768) {
+                    gsap.set(shortName, { clearProps: "all" }); // Clear GSAP inline styles
+                    gsap.set(fullName, { clearProps: "all" });
+                    // CSS rules in @media query will take over for display/position
+                    shortName.style.opacity = '1'; // Ensure visible
+                    fullName.style.opacity = '0'; // Ensure hidden
+                 } else {
+                      // Only reset to default large screen state if not hovering
+                      if (!logo.matches(':hover')) {
+                           gsap.set(fullName, { opacity: 0, x: -20 });
+                           gsap.set(shortName, { opacity: 1, x: 0 });
+                      }
+                 }
+             });
+
+             // Initial check on load in case the window starts small
+             if (window.innerWidth <= 768) {
+                 shortName.style.opacity = '1';
+                 fullName.style.opacity = '0';
+             }
+
+        } else {
+            console.error("Navbar logo elements not found for animation.");
+        }
+        // --- End GSAP Logo Animation ---
+    </script>
+
+</body>
+</html>
